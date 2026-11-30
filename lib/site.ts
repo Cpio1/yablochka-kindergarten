@@ -27,7 +27,7 @@ export const site = {
    * folder — ссылка на папку, предоставленную заказчиком.
    * documents — отдельные файлы (в /public/docs/…); подпись — по реальному содержанию («Меню», «Лицензия»…).
    */
-  documentsFolder: null as string | null,
+  documentsFolder: "https://drive.google.com/drive/folders/1zdoD6awkg942nGJER-bVtMwk5fO8pdoR?usp=sharing" as string | null,
   documents: [] as { href: string; label: { ru: string; kk: string } }[],
   /**
    * Актуальное меню (файл в /public/docs/ или ссылка). null — кнопка «Посмотреть меню» не выводится.

@@ -12,6 +12,7 @@ import {
   InstagramIcon,
   PaperApple,
   PaperCamera,
+  PaperFolder,
   PencilUnderline,
   PhoneIcon,
   Plate,
@@ -62,8 +63,8 @@ export function Landing({ locale }: { locale: Locale }) {
     "groups",
     "food",
     ...(hasGallery ? (["gallery"] as const) : []),
-    "faq",
     ...(hasDocs ? (["documents"] as const) : []),
+    "faq",
     "contacts",
   ];
   const nav = navIds.map((id) => ({ id, label: t.nav[id] }));
@@ -84,8 +85,8 @@ export function Landing({ locale }: { locale: Locale }) {
         <Groups locale={locale} />
         <Food locale={locale} />
         {hasGallery && <GallerySection locale={locale} photos={media.gallery} />}
-        <Faq locale={locale} />
         {hasDocs && <Documents locale={locale} />}
+        <Faq locale={locale} />
         <Contacts locale={locale} />
       </main>
 
@@ -560,21 +561,39 @@ function WithPhone({ text }: { text: string }) {
 function Documents({ locale }: { locale: Locale }) {
   const t = getDictionary(locale).documents;
   return (
-    <section id="documents" aria-labelledby="documents-title" className="relative isolate bg-sky pb-12 lg:pb-20">
+    // Отрицательный scroll-margin компенсирует верхний отступ секции при переходе по ссылке #documents без JS.
+    <section
+      id="documents"
+      aria-labelledby="documents-title"
+      className="relative isolate scroll-mt-[-2.5rem] bg-warm py-10 lg:scroll-mt-[-3.5rem] lg:py-14"
+    >
+      <Wave color="var(--color-warm)" variant={0} />
       <div className={container}>
-        <div data-anchor className="rounded-[2rem] border-2 border-line bg-paper px-5 py-7 sm:px-10 lg:px-14 lg:py-12">
-          <h2 id="documents-title" className={h2}>
-            {t.title}
-          </h2>
-          {site.documentsFolder && (
-            <>
-              <p className="mt-3 max-w-[60ch] leading-relaxed text-ink">{t.folderText}</p>
-              <a href={site.documentsFolder} target="_blank" rel="noopener" className={`${btnSecondary} mt-5`}>
-                <DocIcon className="h-5 w-5 shrink-0 text-apple" />
+        <div
+          data-anchor
+          className="relative rounded-[2rem] border-2 border-line bg-paper px-5 py-6 sm:px-8 lg:px-10 lg:py-8"
+        >
+          <Tape color="#6FB3DE" className="pointer-events-none absolute -top-3 right-8 w-14 rotate-6 lg:w-16" />
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-6">
+            <PaperFolder className="h-12 w-14 shrink-0 lg:h-16 lg:w-20" />
+            <div className="min-w-0 flex-1">
+              <h2 id="documents-title" className={h2}>
+                {t.title}
+              </h2>
+              {site.documentsFolder && <p className="mt-2 max-w-[60ch] leading-relaxed text-ink">{t.folderText}</p>}
+            </div>
+            {site.documentsFolder && (
+              <a
+                href={site.documentsFolder}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${btnPrimary} w-full shrink-0 sm:w-auto`}
+              >
+                <DocIcon className="h-5 w-5 shrink-0" />
                 {t.openFolder}
               </a>
-            </>
-          )}
+            )}
+          </div>
           {site.documents.length > 0 && (
             <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {site.documents.map((doc) => (

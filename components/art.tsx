@@ -226,6 +226,25 @@ export function PencilUnderline({ className = "" }: { className?: string }) {
   );
 }
 
+/** Цветная бумажная папка с листами — возле заголовка «Документы». */
+export function PaperFolder({ className = "" }: { className?: string }) {
+  const back = "M4 12c0-2.2 1.8-4 4-4h14l5 5h29c2.2 0 4 1.8 4 4v27c0 2.2-1.8 4-4 4H8c-2.2 0-4-1.8-4-4V12Z";
+  const front = "M4 22c0-2.2 1.8-4 4-4h48c2.2 0 4 1.8 4 4v22c0 2.2-1.8 4-4 4H8c-2.2 0-4-1.8-4-4V22Z";
+  return (
+    <svg viewBox="0 0 64 52" className={`decor ${className}`} aria-hidden="true" focusable="false">
+      <path d={back} transform="translate(2 3)" fill={PAPER_SHADOW} opacity=".14" />
+      <path d={back} fill="#E8A92A" />
+      <rect x="13" y="10" width="30" height="20" rx="2" fill="#FFFDF8" transform="rotate(-6 28 20)" />
+      <rect x="20" y="9" width="30" height="20" rx="2" fill="#BFE0F4" transform="rotate(5 35 19)" />
+      <path d="M25 15h18M25 20h14" stroke="#6FB3DE" strokeWidth="2" strokeLinecap="round" transform="rotate(5 35 19)" />
+      <path d={front} fill="#FFC93C" />
+      <path d="M4 26h56" stroke="#FFFFFF" strokeWidth="2" opacity=".35" />
+      <circle cx="32" cy="35" r="5" fill="#C63B3C" />
+      <path d="M32 30c.4-2 1.6-3 3.4-3.2" stroke="#5B8A45" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+    </svg>
+  );
+}
+
 /** Рисованный фотоаппарат — возле заголовка галереи. */
 export function PaperCamera({ className = "" }: { className?: string }) {
   const body = "M8 18c0-3 2-5 5-5h8l3-5h16l3 5h8c3 0 5 2 5 5v22c0 3-2 5-5 5H13c-3 0-5-2-5-5V18Z";
